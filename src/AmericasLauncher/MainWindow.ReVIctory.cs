@@ -229,6 +229,7 @@ public partial class MainWindow
     private async void ReVIctoryPlay_Click(object sender, RoutedEventArgs e)
     {
         if (!ReVIctoryInstalled || _reviRunning || _reviBusy || BlockedByRunningGame()) return;
+        if (!await OfferSharedSavesAsync("revictory")) return;
         if (!BeginSharedPlay("revictory", "ReVIctory")) return;
         var exe = ReVIctoryExe;
         var cts = new CancellationTokenSource();

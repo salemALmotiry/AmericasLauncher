@@ -1567,6 +1567,11 @@ Choose runners ||| Runners kiezen
 Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| Kies minstens twee runners voor hetzelfde spel. Alle opgeslagen spellen van de startrunner worden gekopieerd.
 Use compatible save versions. The launcher does not merge or convert saves. ||| Gebruik compatibele versies. De launcher voegt opgeslagen spellen niet samen en zet ze niet om.
 Start here ||| Hier beginnen
+You have progress in {0}. Continue from it in {1}? ||| Je hebt voortgang in {0}. Daarmee verdergaan in {1}?
+Use the same saves ||| Dezelfde opgeslagen spellen gebruiken
+Start new ||| Opnieuw beginnen
+Both runners then use one saves folder. Nothing changes until you turn it on in the next window. ||| Beide runners gebruiken daarna één map met opgeslagen spellen. Er verandert niets totdat je het in het volgende venster inschakelt.
+Start new does not ask again for this runner. ||| Na ‘Opnieuw beginnen’ wordt dit voor deze runner niet meer gevraagd.
 Turn on ||| Inschakelen
 Resume shared saves ||| Gedeelde opgeslagen spellen hervatten
 Choose at least two runners. Progress made while sharing was off stays separate. ||| Kies minstens twee runners. Voortgang uit de periode waarin delen was uitgeschakeld, blijft apart.

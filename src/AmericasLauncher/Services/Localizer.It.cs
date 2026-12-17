@@ -1319,6 +1319,11 @@ Choose runners ||| Scegli i runner
 Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| Scegli almeno due runner per lo stesso gioco. Verranno copiati tutti i salvataggi del runner di partenza.
 Use compatible save versions. The launcher does not merge or convert saves. ||| Usa versioni di salvataggio compatibili. Il launcher non unisce né converte i salvataggi.
 Start here ||| Inizia qui
+You have progress in {0}. Continue from it in {1}? ||| Hai dei progressi in {0}. Vuoi continuarli in {1}?
+Use the same saves ||| Usa gli stessi salvataggi
+Start new ||| Ricomincia da zero
+Both runners then use one saves folder. Nothing changes until you turn it on in the next window. ||| Entrambi i runner useranno poi una sola cartella di salvataggi. Non cambia nulla finché non la attivi nella finestra successiva.
+Start new does not ask again for this runner. ||| Con «Ricomincia da zero» non verrà più chiesto per questo runner.
 Turn on ||| Attiva
 Resume shared saves ||| Riprendi i salvataggi condivisi
 Choose at least two runners. Progress made while sharing was off stays separate. ||| Scegli almeno due runner. I progressi fatti con la condivisione disattivata rimangono separati.

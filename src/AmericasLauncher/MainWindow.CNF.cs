@@ -1432,6 +1432,8 @@ public partial class MainWindow
             LocBox.Show($"{script} is not in the CNF folder. Install CNF again.", "CNF", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
+        var asked = CnfActive;
+        if (!await OfferSharedSavesAsync(PlayKey(asked)) || CnfActive != asked) return;   // another card was picked meanwhile
         if (!BeginSharedPlay(PlayKey(CnfActive), CnfDisplayName(CnfActive))) return;
         var cts = new CancellationTokenSource();
         var watch = new CancellationTokenSource();

@@ -1292,6 +1292,11 @@ Choose runners ||| Tria els runners
 Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| Tria almenys dos runners per al mateix joc. Es copiaran totes les partides del runner d’inici.
 Use compatible save versions. The launcher does not merge or convert saves. ||| Fes servir versions de partida compatibles. El llançador no fusiona ni converteix partides.
 Start here ||| Comença aquí
+You have progress in {0}. Continue from it in {1}? ||| Tens progrés a {0}. Vols continuar-lo a {1}?
+Use the same saves ||| Fes servir les mateixes partides
+Start new ||| Comença de nou
+Both runners then use one saves folder. Nothing changes until you turn it on in the next window. ||| Després, tots dos runners fan servir una sola carpeta de partides. No canvia res fins que ho activis a la finestra següent.
+Start new does not ask again for this runner. ||| Si tries «Comença de nou», no es tornarà a preguntar per a aquest runner.
 Turn on ||| Activa
 Resume shared saves ||| Reprèn les partides compartides
 Choose at least two runners. Progress made while sharing was off stays separate. ||| Tria almenys dos runners. El progrés assolit mentre l’opció estava desactivada es manté separat.

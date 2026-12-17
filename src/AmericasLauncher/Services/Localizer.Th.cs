@@ -1310,6 +1310,11 @@ Choose runners ||| เลือกตัวรัน
 Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| เลือกตัวรันอย่างน้อยสองตัวสำหรับเกมเดียวกัน ระบบจะคัดลอกเซฟทั้งหมดจากตัวรันที่เลือกเป็นจุดเริ่มต้น
 Use compatible save versions. The launcher does not merge or convert saves. ||| ใช้เซฟเวอร์ชันที่เข้ากันได้ ตัวเปิดเกมจะไม่รวมหรือแปลงเซฟ
 Start here ||| เริ่มที่นี่
+You have progress in {0}. Continue from it in {1}? ||| คุณมีความคืบหน้าใน {0} ต้องการเล่นต่อใน {1} หรือไม่
+Use the same saves ||| ใช้เซฟเดียวกัน
+Start new ||| เริ่มใหม่
+Both runners then use one saves folder. Nothing changes until you turn it on in the next window. ||| หลังจากนั้นรันเนอร์ทั้งสองจะใช้โฟลเดอร์เซฟเดียวกัน จะไม่มีอะไรเปลี่ยนแปลงจนกว่าคุณจะเปิดใช้ในหน้าต่างถัดไป
+Start new does not ask again for this runner. ||| หากเลือก “เริ่มใหม่” จะไม่ถามอีกสำหรับรันเนอร์นี้
 Turn on ||| เปิด
 Resume shared saves ||| เล่นต่อจากเซฟที่ใช้ร่วมกัน
 Choose at least two runners. Progress made while sharing was off stays separate. ||| เลือกตัวรันอย่างน้อยสองตัว ความคืบหน้าขณะปิดการใช้เซฟร่วมกันจะเก็บแยกไว้

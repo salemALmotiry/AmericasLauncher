@@ -99,6 +99,7 @@ public partial class MainWindow
     {
         if (_mxRunning || _mxBusy || !MiniXsService.IsInstalled || !_mxReady || !File.Exists(MiniXsGameExe) || BlockedByRunningGame()) return;
         var state = MiniXsService.LoadState();
+        if (!await OfferSharedSavesAsync("minixs")) return;
         if (!BeginSharedPlay("minixs", "MiniXS")) return;
         _mxRunning = true;
         try

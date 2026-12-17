@@ -1255,6 +1255,11 @@ Choose runners ||| Alege runnerele
 Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| Alege cel puțin două runnere pentru același joc. Toate salvările din runnerul de pornire vor fi copiate.
 Use compatible save versions. The launcher does not merge or convert saves. ||| Folosește versiuni de salvări compatibile. Launcherul nu combină și nu convertește salvările.
 Start here ||| Începe aici
+You have progress in {0}. Continue from it in {1}? ||| Ai progres în {0}. Îl continui în {1}?
+Use the same saves ||| Folosește aceleași salvări
+Start new ||| Începe de la zero
+Both runners then use one saves folder. Nothing changes until you turn it on in the next window. ||| Apoi ambele runnere folosesc un singur folder de salvări. Nimic nu se schimbă până nu activezi opțiunea în fereastra următoare.
+Start new does not ask again for this runner. ||| Cu „Începe de la zero”, nu vei mai fi întrebat pentru acest runner.
 Turn on ||| Activează
 Resume shared saves ||| Reia salvările partajate
 Choose at least two runners. Progress made while sharing was off stays separate. ||| Alege cel puțin două runnere. Progresul făcut când partajarea era dezactivată rămâne separat.

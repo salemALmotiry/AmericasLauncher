@@ -1566,6 +1566,11 @@ Choose runners ||| Runner auswählen
 Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| Wähle mindestens zwei Runner für dasselbe Spiel. Alle Spielstände des Startrunners werden kopiert.
 Use compatible save versions. The launcher does not merge or convert saves. ||| Verwende kompatible Spielstandversionen. Der Launcher führt Spielstände weder zusammen noch konvertiert er sie.
 Start here ||| Hier starten
+You have progress in {0}. Continue from it in {1}? ||| Du hast Fortschritt in {0}. In {1} damit weiterspielen?
+Use the same saves ||| Dieselben Spielstände verwenden
+Start new ||| Neu beginnen
+Both runners then use one saves folder. Nothing changes until you turn it on in the next window. ||| Beide Runner verwenden dann einen gemeinsamen Spielstandordner. Es ändert sich nichts, bis du es im nächsten Fenster einschaltest.
+Start new does not ask again for this runner. ||| Nach „Neu beginnen“ wird für diesen Runner nicht mehr gefragt.
 Turn on ||| Einschalten
 Resume shared saves ||| Mit gemeinsamen Spielständen fortfahren
 Choose at least two runners. Progress made while sharing was off stays separate. ||| Wähle mindestens zwei Runner. Fortschritte aus der Zeit ohne Freigabe bleiben getrennt.

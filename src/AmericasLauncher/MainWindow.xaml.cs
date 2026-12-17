@@ -1021,6 +1021,7 @@ public partial class MainWindow : Window
     private async void NvidiaFramegen_Click(object sender, RoutedEventArgs e)
     {
         if (!NvidiaInstalled || _nvidiaRunning || BlockedByRunningGame()) return;
+        if (!await OfferSharedSavesAsync("nvidia")) return;
         if (!BeginSharedPlay("nvidia", "Darner")) return;
         var exe = NvidiaExe;
         var cts = new CancellationTokenSource();
@@ -3219,6 +3220,7 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (!await OfferSharedSavesAsync(profile.Id)) return;
         if (!BeginSharedPlay(profile.Id, DiscordBuildName(profile))) return;
 
         var cts = new CancellationTokenSource();

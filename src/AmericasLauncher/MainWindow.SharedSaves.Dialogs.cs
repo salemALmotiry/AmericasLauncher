@@ -91,7 +91,7 @@ public partial class MainWindow
         }
     }
 
-    private (List<Runner> Runners, Runner? Start)? ChooseSharedRunners(SharedSaves.Status status)
+    private (List<Runner> Runners, Runner? Start)? ChooseSharedRunners(SharedSaves.Status status, SaveOffer.Offer? offer = null)
     {
         bool first = status.StartedFrom == null;
         var win = SharedDialog("Shared saves");
@@ -184,6 +184,12 @@ public partial class MainWindow
             apply.IsEnabled = selected.Count >= 2 && (!first || selected.Any(r => r.Start.IsChecked == true));
         }
 
+        // Opened by Play: both runners are chosen already, and the player only has to confirm.
+        foreach (var (choice, member, start, _) in rows.Where(r => offer != null && r.Choice.Problem == null))
+        {
+            if (first && choice.Runner == offer!.From) start.IsChecked = true;   // also chooses the runner
+            else if (choice.Runner == offer!.From || choice.Runner == offer.Into) member.IsChecked = true;
+        }
         UpdateSelection();
         apply.Click += (_, _) => win.DialogResult = true;
         win.Content = DialogLayout(SharedScroll(body), cancel, apply);

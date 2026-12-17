@@ -1310,6 +1310,11 @@ Choose runners ||| 选择运行器
 Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| 请为同一游戏选择至少两个运行器。系统会复制起始运行器的所有存档。
 Use compatible save versions. The launcher does not merge or convert saves. ||| 请使用相互兼容的存档版本。启动器不会合并或转换存档。
 Start here ||| 从这里开始
+You have progress in {0}. Continue from it in {1}? ||| 你在 {0} 中已有进度。要在 {1} 中继续吗？
+Use the same saves ||| 使用相同的存档
+Start new ||| 重新开始游戏
+Both runners then use one saves folder. Nothing changes until you turn it on in the next window. ||| 之后两个运行器将使用同一个存档文件夹。在下一个窗口中启用之前，不会有任何更改。
+Start new does not ask again for this runner. ||| 选择“重新开始游戏”后，不会再为此运行器询问。
 Turn on ||| 开启
 Resume shared saves ||| 继续使用共享存档
 Choose at least two runners. Progress made while sharing was off stays separate. ||| 请选择至少两个运行器。关闭共享期间的游戏进度会单独保留。

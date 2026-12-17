@@ -1261,6 +1261,11 @@ Choose runners ||| Виберіть раннери
 Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| Виберіть принаймні два раннери для однієї гри. Усі збереження початкового раннера буде скопійовано.
 Use compatible save versions. The launcher does not merge or convert saves. ||| Використовуйте сумісні версії збережень. Лаунчер не об’єднує та не перетворює збереження.
 Start here ||| Почати звідси
+You have progress in {0}. Continue from it in {1}? ||| У вас є прогрес у {0}. Продовжити з нього в {1}?
+Use the same saves ||| Використати ті самі збереження
+Start new ||| Почати заново
+Both runners then use one saves folder. Nothing changes until you turn it on in the next window. ||| Після цього обидва ранери використовують одну папку збережень. Нічого не зміниться, доки ви не ввімкнете це в наступному вікні.
+Start new does not ask again for this runner. ||| Після «Почати заново» це запитання для цього ранера більше не з’явиться.
 Turn on ||| Увімкнути
 Resume shared saves ||| Продовжити зі спільними збереженнями
 Choose at least two runners. Progress made while sharing was off stays separate. ||| Виберіть принаймні два раннери. Прогрес, здобутий за вимкненого спільного доступу, залишиться окремо.

@@ -207,18 +207,23 @@ public partial class MainWindow
         }
         catch (Exception ex)
         {
-            var message = "Could not start with shared saves. " + ex.Message;
-            if (key == "nvidia") NvidiaLog(message);
-            else if (key.StartsWith("cnf:", StringComparison.Ordinal)) CnfLog(message);
-            else if (key == "revictory")
-            {
-                _reviNote = message;
-                ReVIctoryLog(message);
-                UpdateReVIctoryState();
-            }
-            else Log(message);
+            LogPlay(key, "Could not start with shared saves. " + ex.Message);
             return false;
         }
+    }
+
+    /// <summary>A line about Play in the log of the runner it is for.</summary>
+    private void LogPlay(string key, string message)
+    {
+        if (key == "nvidia") NvidiaLog(message);
+        else if (key.StartsWith("cnf:", StringComparison.Ordinal)) CnfLog(message);
+        else if (key == "revictory")
+        {
+            _reviNote = message;
+            ReVIctoryLog(message);
+            UpdateReVIctoryState();
+        }
+        else Log(message);
     }
 
     private void EndSharedPlay(string key)

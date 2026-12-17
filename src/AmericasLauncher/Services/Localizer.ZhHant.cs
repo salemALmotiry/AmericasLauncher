@@ -1292,6 +1292,11 @@ Choose runners ||| 選擇執行器
 Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| 請為同一款遊戲選擇至少兩個執行器。系統會複製起始執行器的所有存檔。
 Use compatible save versions. The launcher does not merge or convert saves. ||| 請使用彼此相容的存檔版本。啟動器不會合併或轉換存檔。
 Start here ||| 從這裡開始
+You have progress in {0}. Continue from it in {1}? ||| 你在 {0} 中已有進度。要在 {1} 中繼續嗎？
+Use the same saves ||| 使用相同的存檔
+Start new ||| 重新開始遊戲
+Both runners then use one saves folder. Nothing changes until you turn it on in the next window. ||| 之後兩個執行器會使用同一個存檔資料夾。在下一個視窗中啟用之前，不會有任何變更。
+Start new does not ask again for this runner. ||| 選擇「重新開始遊戲」後，不會再為此執行器詢問。
 Turn on ||| 開啟
 Resume shared saves ||| 繼續使用共用存檔
 Choose at least two runners. Progress made while sharing was off stays separate. ||| 請選擇至少兩個執行器。關閉共用期間的遊戲進度會分開保留。

@@ -1261,6 +1261,11 @@ Choose runners ||| اختيار المشغّلات
 Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| اختر مشغّلَين على الأقل للعبة نفسها. ستُنسخ جميع الحفظات من مشغّل البداية.
 Use compatible save versions. The launcher does not merge or convert saves. ||| استخدم إصدارات حفظ متوافقة. لا يدمج اللانشر الحفظات ولا يحوّلها.
 Start here ||| ابدأ من هنا
+You have progress in {0}. Continue from it in {1}? ||| لديك تقدم في {0}. هل تريد المتابعة منه في {1}؟
+Use the same saves ||| استخدام الحفظ نفسه
+Start new ||| بدء لعبة جديدة
+Both runners then use one saves folder. Nothing changes until you turn it on in the next window. ||| يستخدم المشغّلان بعدها مجلد حفظ واحدًا. لا يتغيّر شيء حتى تفعّل ذلك في النافذة التالية.
+Start new does not ask again for this runner. ||| عند اختيار «بدء لعبة جديدة» لن يُسأل عن هذا المشغّل مرة أخرى.
 Turn on ||| تفعيل
 Resume shared saves ||| استئناف الحفظات المشتركة
 Choose at least two runners. Progress made while sharing was off stays separate. ||| اختر مشغّلَين على الأقل. يظل التقدم المحرز أثناء إيقاف المشاركة منفصلًا.

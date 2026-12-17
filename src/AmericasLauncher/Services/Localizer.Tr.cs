@@ -1309,6 +1309,11 @@ Choose runners ||| Çalıştırıcıları seçin
 Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| Aynı oyun için en az iki çalıştırıcı seçin. Başlangıç çalıştırıcısındaki tüm kayıtlar kopyalanacak.
 Use compatible save versions. The launcher does not merge or convert saves. ||| Uyumlu kayıt sürümleri kullanın. Başlatıcı kayıtları birleştirmez veya dönüştürmez.
 Start here ||| Buradan başla
+You have progress in {0}. Continue from it in {1}? ||| {0} içinde ilerlemen var. {1} içinde oradan devam edilsin mi?
+Use the same saves ||| Aynı kayıtları kullan
+Start new ||| Yeniden başla
+Both runners then use one saves folder. Nothing changes until you turn it on in the next window. ||| Ardından iki çalıştırıcı da tek bir kayıt klasörü kullanır. Sonraki pencerede açana kadar hiçbir şey değişmez.
+Start new does not ask again for this runner. ||| “Yeniden başla” seçilirse bu çalıştırıcı için bir daha sorulmaz.
 Turn on ||| Aç
 Resume shared saves ||| Paylaşılan kayıtlardan devam et
 Choose at least two runners. Progress made while sharing was off stays separate. ||| En az iki çalıştırıcı seçin. Paylaşım kapalıyken kaydedilen ilerleme ayrı tutulur.

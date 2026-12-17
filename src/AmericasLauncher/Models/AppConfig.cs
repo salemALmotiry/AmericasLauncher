@@ -175,6 +175,12 @@ public sealed class AppConfig
     /// <summary>Save Backup: folders the user added beside the runners' own saves folders.</summary>
     public List<string> SaveBackupFolders { get; set; } = new();
 
+    /// <summary>Runners started with "Start new": Play does not ask again to continue from another runner's saves.</summary>
+    public List<string> SharedSavesOfferDeclined { get; set; } = new();
+
+    /// <summary>Runners whose saves could not be shared when Play asked: it asks again, although Shared saves has a record now.</summary>
+    public List<string> SharedSavesOfferFailed { get; set; } = new();
+
     /// <summary>World Smith Trainer VI: runner key ("Darner" or "VIctory") -> installed release tag.</summary>
     public Dictionary<string, string> WorldSmithInstalled { get; set; } = new();
 

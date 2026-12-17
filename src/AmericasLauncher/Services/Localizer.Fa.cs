@@ -1315,6 +1315,11 @@ Choose runners ||| انتخاب رانرها
 Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| حداقل دو رانر برای یک بازی انتخاب کنید. همهٔ ذخیره‌های رانر آغازین کپی می‌شوند.
 Use compatible save versions. The launcher does not merge or convert saves. ||| از نسخه‌های سازگار ذخیره‌ها استفاده کنید. لانچر ذخیره‌ها را ادغام یا تبدیل نمی‌کند.
 Start here ||| شروع از اینجا
+You have progress in {0}. Continue from it in {1}? ||| شما در {0} پیشرفت دارید. در {1} از همان ادامه می‌دهید؟
+Use the same saves ||| استفاده از همان ذخیره‌ها
+Start new ||| شروع تازه
+Both runners then use one saves folder. Nothing changes until you turn it on in the next window. ||| پس از آن هر دو رانر از یک پوشهٔ ذخیره استفاده می‌کنند. تا وقتی آن را در پنجرهٔ بعدی روشن نکنید، چیزی تغییر نمی‌کند.
+Start new does not ask again for this runner. ||| با انتخاب «شروع تازه» دیگر برای این رانر پرسیده نمی‌شود.
 Turn on ||| روشن کردن
 Resume shared saves ||| ادامه با ذخیره‌های مشترک
 Choose at least two runners. Progress made while sharing was off stays separate. ||| حداقل دو رانر انتخاب کنید. پیشرفت بازی در زمان خاموش بودن اشتراک‌گذاری جدا می‌ماند.
