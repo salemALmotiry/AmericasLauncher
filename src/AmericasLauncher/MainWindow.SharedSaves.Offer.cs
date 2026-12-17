@@ -25,11 +25,12 @@ public partial class MainWindow
         var state = _sharedSaves.ReadAvailable();
         if ((state != null || Directory.Exists(_sharedSaves.Folder))
             && !(state is { Enabled: false, Busy: false } && _config.SharedSavesOfferFailed.Contains(key))) return true;
-        var sources = RunnerSaveSources().Select(s => new SaveOffer.Source(s.RunnerId!, s.Label, s.Hint, s.Saves)).ToList();
+        // Darner's folder can be moved in the game (F1): its hint is the default place, not where its saves are.
+        var sources = RunnerSaveSources().Select(s => new SaveOffer.Source(s.RunnerId!, s.Label,
+            s.RunnerId == "nvidia" ? DarnerDataHome() ?? "" : s.Hint, s.Saves)).ToList();
         var miniXs = Path.Combine(MiniXsService.Dir, "data");
         sources.Add(new("minixs", "MiniXS", miniXs, FindSavesFolderIn(miniXs)));
-        var id = sources.Any(s => s.Id == key) ? key : SaveRunnerId(key);
-        if (SaveOffer.Find(id, sources) is not { } offer) return true;
+        if (SaveOffer.Find(SaveRunnerId(key), sources) is not { } offer) return true;
 
         _choosingSharedSaves = true;
         try

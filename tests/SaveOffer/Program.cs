@@ -12,7 +12,10 @@ static void Check(bool condition, string message)
 
 static void Write(string saves, string container, string title, double progress, int minutes = 0)
 {
-    var folder = Directory.CreateDirectory(Path.Combine(saves, "user", "profile", container, "v1")).FullName;
+    var hash = container.Aggregate(0xcbf29ce484222325UL, (h, c) => unchecked((h ^ c) * 0x100000001b3UL));
+    var folder = Directory.CreateDirectory(Path.Combine(saves, "user", "profile", $"{container}~{hash:x16}", "v1")).FullName;
+    File.WriteAllBytes(Path.Combine(folder, "manifest"), new[] { container, container, "Save Game Data", "Save Game Header" }
+        .SelectMany(s => BitConverter.GetBytes(s.Length).Concat(Encoding.UTF8.GetBytes(s))).ToArray());
     var header = new byte[296];
     BinaryPrimitives.WriteInt64LittleEndian(header.AsSpan(16), 1796068800 + minutes * 60);
     BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(24), (uint)(progress * uint.MaxValue));
@@ -57,6 +60,10 @@ try
     Check(SaveOffer.Find("victory-bogdy", [vodka, bogdy with { Data = "not set" }]) == null, "a data folder that is not set");
     Check(SaveOffer.Find("rdna", [vodka, new("rdna", "Vodka-RDNA", vodka.Data, vodka.Saves)]) == null, "two runners with one data folder");
 
+    var elsewhere = Path.Combine(temp.FullName, "moved", "data", "7952987A", "saves");
+    Write(elsewhere, "SARC0000", "Own progress", 0.1);
+    Check(SaveOffer.Find("revictory", [vodka, empty with { Saves = elsewhere }]) == null, "saves outside the data folder are found too");
+
     var unreadable = Path.Combine(empty.Saves!, "user", "profile", "SARC0003");
     Directory.CreateDirectory(unreadable);
     Check(SaveOffer.Find("revictory", sameGame) == null, "a slot that cannot be read still counts as the player's own");
@@ -65,6 +72,54 @@ try
     Directory.CreateDirectory(offer.From.Original);
     Check(SaveOffer.Find("victory-bogdy", sameGame)?.From.Id == "nvidia", "a runner Shared saves cannot use is passed over");
     Directory.Delete(offer.From.Original);
+
+    // The names real runners give the folders, and a save that is not complete.
+    Check(Directory.Exists(Path.Combine(vodka.Saves!, "user", "profile", "SARC0015~f3ad35e1a05a7da0")), "the container name of a real save");
+    void Only(string what, Action<string> change)
+    {
+        var one = Make("one-" + what.Replace(' ', '-'), "One");
+        Write(one.Saves!, "SARC0015", "Ride or Die", 0.5);
+        Check(SaveOffer.Find("revictory", [one, empty]) != null, "offered before: " + what);
+        change(Path.Combine(one.Saves!, "user", "profile", "SARC0015~f3ad35e1a05a7da0", "v1"));
+        Check(SaveOffer.Find("revictory", [one, empty]) == null, "not offered: " + what);
+    }
+    Only("no manifest", v => File.Delete(Path.Combine(v, "manifest")));
+    Only("cut off manifest", v => File.WriteAllBytes(Path.Combine(v, "manifest"), File.ReadAllBytes(Path.Combine(v, "manifest"))[..20]));
+    Only("missing data", v => File.Delete(Path.Combine(v, "0")));
+    Only("wrong file count", v => File.WriteAllBytes(Path.Combine(v, "blobs"), BitConverter.GetBytes(3)));
+    Only("another folder name", v => Directory.Move(Path.GetDirectoryName(v)!, Path.GetDirectoryName(v)!.Replace("~f3ad", "~0000")));
+    var counted = Make("counted", "Counted");
+    Write(counted.Saves!, "SARC0015", "Ride or Die", 0.5);
+    File.WriteAllBytes(Path.Combine(counted.Saves!, "user", "profile", "SARC0015~f3ad35e1a05a7da0", "v1", "blobs"), BitConverter.GetBytes(2));
+    Check(SaveOffer.Find("revictory", [counted, empty]) != null, "a Larp save with its file count is offered");
+    Directory.CreateDirectory(Path.Combine(empty.Saves!, "another user", "profile"));
+    Check(SaveOffer.Find("revictory", sameGame) == null, "not offered to a runner that keeps saves under another user");
+    Directory.Delete(Path.Combine(empty.Saves!, "another user"), recursive: true);
+
+    // Every runner with a saves folder of its own, from each to each: shared, seen, and put back.
+    string[] ids = ["nvidia", "victory", "vodka", "vodka-rdna", "victory-bogdy", "revictory", "cnf:original", "cnf:community", "cnf:amd", "cnf:gimzzy", "minixs"];
+    var pairs = 0;
+    foreach (var a in ids)
+        foreach (var b in ids.Where(b => b != a))
+        {
+            var place = Path.Combine(temp.FullName, "pairs", (++pairs).ToString());
+            var source = new Source(a, a, Path.Combine(place, "a", "data"), Path.Combine(place, "a", "data", "7952987A", "saves"));
+            Write(source.Saves!, "SARC0015", "Ride or Die", 0.348);
+            var unchanged = SaveScanner.ContentHash(source.Saves!);
+            var found = SaveOffer.Find(b, [source, new(b, b, Path.Combine(place, "b", "data"), null)]) ?? throw new Exception($"FAILED: no offer from {a} to {b}");
+            SaveOffer.CreateFolder(found.Into.Folder);
+            var group = new SharedSaves(Path.Combine(place, "shared-saves"));
+            group.Enable([found.From, found.Into], found.From);
+            if (SaveScanner.Scan(found.Into.Folder).Title != "Ride or Die") throw new Exception($"FAILED: {b} does not see the save of {a}");
+            using (group.BeginPlay(b, b, () => found.Into.Folder))
+            {
+                try { group.BeginPlay(a, a, () => found.From.Folder)?.Dispose(); throw new Exception($"FAILED: {a} started while {b} plays"); }
+                catch (IOException) { }
+            }
+            group.Disable();
+            if (SaveScanner.ContentHash(source.Saves!) != unchanged) throw new Exception($"FAILED: the saves of {a} changed");
+        }
+    Check(pairs == 110, "each runner can continue from each other one, and not while the other plays");
 
     // Cancel takes the new folders back, and nothing else.
     var made = SaveOffer.CreateFolder(offer.Into.Folder);

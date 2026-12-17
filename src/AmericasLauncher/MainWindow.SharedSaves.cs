@@ -185,8 +185,8 @@ public partial class MainWindow
         }
     }
 
-    // Sandbar and Bogdy use one VIctory data directory, but each play session has its own name.
-    private static string SaveRunnerId(string key) => key is "sandbar" or "victory-bogdy" ? "victory" : key;
+    // Sandbar uses the shared VIctory data directory; VIctory-bogdy uses its own %LOCALAPPDATA%\VIctoryBogdy\data folder.
+    private static string SaveRunnerId(string key) => key == "sandbar" ? "victory" : key;
 
     private bool BeginSharedPlay(string key, string name)
     {

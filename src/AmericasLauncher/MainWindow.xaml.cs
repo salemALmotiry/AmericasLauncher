@@ -1021,8 +1021,11 @@ public partial class MainWindow : Window
     private async void NvidiaFramegen_Click(object sender, RoutedEventArgs e)
     {
         if (!NvidiaInstalled || _nvidiaRunning || BlockedByRunningGame()) return;
-        if (!await OfferSharedSavesAsync("nvidia")) return;
-        if (!BeginSharedPlay("nvidia", "Darner")) return;
+        if (!await OfferSharedSavesAsync("nvidia") || !BeginSharedPlay("nvidia", "Darner"))
+        {
+            _preloadOnce = false;   // it was for this start, which does not happen
+            return;
+        }
         var exe = NvidiaExe;
         var cts = new CancellationTokenSource();
         _nvidiaCts = cts;

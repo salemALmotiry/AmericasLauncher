@@ -19,7 +19,7 @@ internal static class SaveOffer
     internal static Offer? Find(string id, IReadOnlyList<Source> sources)
     {
         if (sources.FirstOrDefault(s => Same(s.Id, id)) is not { } into || !Path.IsPathFullyQualified(into.Data)) return null;
-        try { if (HasSaves(into.Data)) return null; }
+        try { if (HasSaves(into.Data) || (into.Saves != null && HasSlots(into.Saves))) return null; }
         catch (Exception ex) when (IsFileError(ex)) { return null; }
 
         Offer? best = null;
@@ -32,8 +32,10 @@ internal static class SaveOffer
                 // A runner that was never started has no saves folder: it will be made for the same title.
                 var target = new SharedSaves.Runner(into.Id, into.Name, into.Saves ?? Path.Combine(into.Data, from.Title, "saves"));
                 if (!Same(from.Title, target.Title) || !CanShare(from.Folder, from.Original) || !CanShare(target.Folder, target.Original)) continue;
-                var slot = SaveScanner.ReadSlots(from.Folder, identifySlots: false)
-                    .OrderByDescending(s => s.Progress).ThenByDescending(s => s.SavedAtUtc).FirstOrDefault();
+                // Only a complete save that the other runner can read and will look for: else the game starts as usual.
+                var slot = SaveScanner.ReadSlots(from.Folder)
+                    .OrderByDescending(s => s.Progress).ThenByDescending(s => s.SavedAtUtc)
+                    .FirstOrDefault(s => SaveLayout.IsShared(from.Folder, s) && SaveLayout.SameUser(into.Saves, s));
                 if (slot == null) continue;
                 if (best == null || (slot.Progress, slot.SavedAtUtc).CompareTo((best.Best.Progress, best.Best.SavedAtUtc)) > 0)
                     best = new Offer(from, target, slot);
@@ -69,7 +71,9 @@ internal static class SaveOffer
     // Any slot counts, also one that cannot be read: it is the player's, so this runner is not new.
     private static bool HasSaves(string data) => Directory.Exists(data)
         && Directory.EnumerateDirectories(data).Select(title => Path.Combine(title, "saves")).Where(Directory.Exists)
-            .Any(saves => Directory.EnumerateDirectories(saves, "SARC*", SearchOption.AllDirectories).Any());
+            .Any(HasSlots);
+
+    private static bool HasSlots(string saves) => Directory.EnumerateDirectories(saves, "SARC*", SearchOption.AllDirectories).Any();
 
     // Shared saves does not take a folder that is a link, or one whose private copy is still there.
     private static bool CanShare(string folder, string original) =>
